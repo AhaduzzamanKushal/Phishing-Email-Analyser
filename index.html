@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Email Analyzer - Advanced Threat Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="app-title">🛡️ Phishing Email Analyzer</h1>
+                    <span class="app-subtitle">Advanced Threat Detection & Analysis</span>
+                </div>
+                <div class="header-right">
+                    <div class="threat-status" id="threatStatus">
+                        <span class="status-indicator status--info">Ready</span>
+                    </div>
+                    <button class="btn btn--outline theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <h3 class="nav-title">Analysis Tools</h3>
+                        <ul class="nav-list">
+                            <li><a href="#email-input" class="nav-link active" data-section="email-input">📧 Email Input</a></li>
+                            <li><a href="#header-analysis" class="nav-link" data-section="header-analysis">📋 Header Analysis</a></li>
+                            <li><a href="#ip-analysis" class="nav-link" data-section="ip-analysis">🌐 IP & Network</a></li>
+                            <li><a href="#url-analysis" class="nav-link" data-section="url-analysis">🔗 URL Analysis</a></li>
+                            <li><a href="#content-analysis" class="nav-link" data-section="content-analysis">📄 Content Analysis</a></li>
+                            <li><a href="#malware-analysis" class="nav-link" data-section="malware-analysis">🦠 Malware Analysis</a></li>
+                            <li><a href="#results" class="nav-link" data-section="results">📊 Results</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <h3 class="nav-title">Quick Actions</h3>
+                        <ul class="nav-list">
+                            <li><button class="nav-button" id="sampleEmailBtn">📝 Load Sample</button></li>
+                            <li><button class="nav-button" id="clearAllBtn">🗑️ Clear All</button></li>
+                            <li><button class="nav-button" id="exportReportBtn">💾 Export Report</button></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Email Input Section -->
+                <section id="email-input" class="content-section active">
+                    <div class="section-header">
+                        <h2>Email Analysis Input</h2>
+                        <p>Paste your email headers and content or upload an .eml file for analysis</p>
+                    </div>
+                    
+                    <div class="input-area">
+                        <div class="input-methods">
+                            <div class="input-method">
+                                <label class="form-label">Email Headers</label>
+                                <textarea 
+                                    id="emailHeaders" 
+                                    class="form-control email-input" 
+                                    placeholder="Paste email headers here (Received, From, To, Subject, etc.)..."></textarea>
+                            </div>
+                            
+                            <div class="input-method">
+                                <label class="form-label">Email Body</label>
+                                <textarea 
+                                    id="emailBody" 
+                                    class="form-control email-input" 
+                                    placeholder="Paste email body content here..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="file-upload-area">
+                            <div class="file-upload-box" id="fileUploadBox">
+                                <input type="file" id="emailFile" accept=".eml,.txt,.msg" class="file-input">
+                                <div class="file-upload-content">
+                                    <div class="upload-icon">📁</div>
+                                    <p>Drop your .eml file here or click to browse</p>
+                                    <span class="file-types">Supported: .eml, .txt, .msg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn--primary btn--lg" id="analyzeBtn">
+                                🔍 Start Analysis
+                            </button>
+                            <button class="btn btn--secondary" id="clearInputBtn">Clear Input</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Header Analysis Section -->
+                <section id="header-analysis" class="content-section">
+                    <div class="section-header">
+                        <h2>Email Header Analysis</h2>
+                        <p>Comprehensive analysis of email routing, authentication, and security headers</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3>🔒 Authentication Results</h3>
+                            <div id="authResults" class="results-container">
+                                <div class="loading-placeholder">No analysis data yet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>🛣️ Routing Path</h3>
+                            <div id="routingResults" class="results-container">
+                                <div class="loading-placeholder">No analysis data yet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>⚠️ Security Headers</h3>
+                            <div id="securityHeaders" class="results-container">
+                                <div class="loading-placeholder">No analysis data yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- IP Analysis Section -->
+                <section id="ip-analysis" class="content-section">
+                    <div class="section-header">
+                        <h2>IP & Network Analysis</h2>
+                        <p>Geolocation, reputation, and threat intelligence for extracted IP addresses</p>
+                    </div>
+                    
+                    <div id="ipAnalysisResults" class="analysis-results">
+                        <div class="loading-placeholder">No analysis data yet</div>
+                    </div>
+                </section>
+
+                <!-- URL Analysis Section -->
+                <section id="url-analysis" class="content-section">
+                    <div class="section-header">
+                        <h2>URL & Website Analysis</h2>
+                        <p>Comprehensive analysis of URLs found in email content</p>
+                    </div>
+                    
+                    <div id="urlAnalysisResults" class="analysis-results">
+                        <div class="loading-placeholder">No analysis data yet</div>
+                    </div>
+                </section>
+
+                <!-- Content Analysis Section -->
+                <section id="content-analysis" class="content-section">
+                    <div class="section-header">
+                        <h2>Content Analysis</h2>
+                        <p>Deep analysis of email content for suspicious patterns and indicators</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3>🔍 Extracted IOCs</h3>
+                            <div id="extractedIOCs" class="results-container">
+                                <div class="loading-placeholder">No analysis data yet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>📝 Content Patterns</h3>
+                            <div id="contentPatterns" class="results-container">
+                                <div class="loading-placeholder">No analysis data yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Malware Analysis Section -->
+                <section id="malware-analysis" class="content-section">
+                    <div class="section-header">
+                        <h2>Malware Analysis</h2>
+                        <p>Advanced threat detection and behavioral analysis</p>
+                    </div>
+                    
+                    <div id="malwareResults" class="analysis-results">
+                        <div class="loading-placeholder">No analysis data yet</div>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section id="results" class="content-section">
+                    <div class="section-header">
+                        <h2>Analysis Results</h2>
+                        <p>Comprehensive threat assessment and security recommendations</p>
+                    </div>
+                    
+                    <div class="results-dashboard">
+                        <div class="threat-score-card">
+                            <h3>🎯 Threat Score</h3>
+                            <div class="threat-score-display">
+                                <div class="score-gauge" id="threatScoreGauge">
+                                    <div class="score-value" id="threatScoreValue">--</div>
+                                    <div class="score-label">Risk Level</div>
+                                </div>
+                                <div class="score-description" id="scoreDescription">
+                                    Awaiting analysis...
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="findings-summary">
+                            <h3>📋 Key Findings</h3>
+                            <div id="keyFindings" class="findings-list">
+                                <div class="loading-placeholder">No analysis completed yet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h3>💡 Recommendations</h3>
+                            <div id="recommendations" class="recommendations-list">
+                                <div class="loading-placeholder">No recommendations available yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Progress Overlay - HIDDEN BY DEFAULT -->
+    <div id="analysisProgress" class="progress-overlay hidden" style="display: none;">
+        <div class="progress-content">
+            <h3>🔍 Analyzing Email...</h3>
+            <div class="progress-steps">
+                <div class="progress-step" data-step="parsing">
+                    <span class="step-icon">📧</span>
+                    <span class="step-text">Parsing email content</span>
+                    <span class="step-status"></span>
+                </div>
+                <div class="progress-step" data-step="headers">
+                    <span class="step-icon">📋</span>
+                    <span class="step-text">Analyzing headers</span>
+                    <span class="step-status"></span>
+                </div>
+                <div class="progress-step" data-step="ips">
+                    <span class="step-icon">🌐</span>
+                    <span class="step-text">Checking IP reputation</span>
+                    <span class="step-status"></span>
+                </div>
+                <div class="progress-step" data-step="urls">
+                    <span class="step-icon">🔗</span>
+                    <span class="step-text">Scanning URLs</span>
+                    <span class="step-status"></span>
+                </div>
+                <div class="progress-step" data-step="content">
+                    <span class="step-icon">📄</span>
+                    <span class="step-text">Analyzing content</span>
+                    <span class="step-status"></span>
+                </div>
+                <div class="progress-step" data-step="ai">
+                    <span class="step-icon">🤖</span>
+                    <span class="step-text">AI threat assessment</span>
+                    <span class="step-status"></span>
+                </div>
+            </div>
+            <button class="btn btn--outline" id="cancelAnalysis">Cancel Analysis</button>
+        </div>
+    </div>
+
+    <!-- Sample Email Modal - HIDDEN BY DEFAULT -->
+    <div id="sampleEmailModal" class="modal hidden" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Sample Email</h3>
+                <button class="modal-close" id="closeSampleModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="sample-emails">
+                    <div class="sample-email-card" data-sample="phishing">
+                        <h4>🚨 Phishing Example</h4>
+                        <p>Fake PayPal account verification email with suspicious links</p>
+                        <div class="sample-indicators">
+                            <span class="status status--error">High Risk</span>
+                        </div>
+                    </div>
+                    <div class="sample-email-card" data-sample="legitimate">
+                        <h4>✅ Legitimate Example</h4>
+                        <p>Authentic GitHub notification with proper authentication</p>
+                        <div class="sample-indicators">
+                            <span class="status status--success">Low Risk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
